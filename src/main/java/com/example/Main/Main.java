@@ -1,0 +1,16 @@
+package com.example.Main;
+
+import com.example.config.SpringConfigFile;
+import com.example.ioc.Student;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+public class Main {
+    public static void main(String[] args) {
+
+        ApplicationContext context= new AnnotationConfigApplicationContext(SpringConfigFile.class);
+
+      Student studentId= (Student) context.getBean(Student.class);
+        studentId.display();
+}
+}
